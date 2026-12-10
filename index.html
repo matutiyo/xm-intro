@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>XM の紹介｜PofS3 Bot</title>
+<meta name="description" content="Xマッチの勝ち負けを記録・分析しよう。PofS3 Bot の新機能 XM の紹介です。">
+<meta name="theme-color" content="#2B1430">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matutiyo.github.io/xm-intro/">
+<meta property="og:title" content="XM の紹介｜PofS3 Bot">
+<meta property="og:description" content="Xマッチの勝ち負けを記録・分析しよう。PofS3 Bot の新機能 XM の紹介です。">
+<meta property="og:image" content="https://matutiyo.github.io/xm-intro/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="XM の紹介｜PofS3 Bot">
+<meta name="twitter:description" content="Xマッチの勝ち負けを記録・分析しよう。PofS3 Bot の新機能 XM の紹介です。">
+<meta name="twitter:image" content="https://matutiyo.github.io/xm-intro/img/ogp.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF8FC4'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-weight='900' font-size='38' text-anchor='middle' fill='%232B1430'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: アプリの紹介。動画と同じ夜の宇宙×ピンク
+   IDEA 動画の続きの1枚のポスター。プラムの夜空に惑星が浮かび、その中に実際の画面が並ぶ
+   PICTURE 先頭は動画そのもの。下は実際の XM の画面をスマホの枠で並べる
+   COLOUR 地はプラムの夜 #2B1430、字は淡いピンクの白、ピンク #FF8FC4 が主、ラベンダー #C9A8FF と空色 #8FE3F0 が脇
+   TYPE M PLUS Rounded 1c 800（見出し）+ Zen Kaku Gothic New（本文）
+   LAYOUT PC は題と動画を左右に。スマホは題 → 動画 → ボタンの順 */
+:root{color-scheme:dark;--bg:#2B1430;--bg2:#3A1C3F;--card:#43234A;--ink:#FCEFF6;--mute:#D9BFD3;--pink:#FF8FC4;--lav:#C9A8FF;--sky:#8FE3F0;--line:#5E3863}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.disp{font-family:"M PLUS Rounded 1c","Zen Kaku Gothic New",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.3;margin:0}
+.band{position:relative;padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;position:relative}
+#sky{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+p{margin:0}
+.pink{color:var(--pink)}
+/* 先頭 */
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + clamp(40px,6vw,80px))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--mute);margin-bottom:22px}
+.brand b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--pink);color:var(--bg);font-family:"M PLUS Rounded 1c";font-weight:800}
+.hero h1{font-size:clamp(34px,4.6vw,56px)}
+.lead{margin-top:18px;font-size:17px;color:var(--mute);max-width:30em}
+.cmd{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:12px 20px 12px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700}
+.cmd code{font:800 20px/1 "M PLUS Rounded 1c",monospace;background:var(--pink);color:var(--bg);padding:8px 14px;border-radius:999px}
+.vid{position:relative;border-radius:22px;overflow:hidden;border:6px solid var(--lav);background:#1c0c20;aspect-ratio:16/9;box-shadow:0 0 0 10px color-mix(in srgb,var(--lav) 18%,transparent)}
+.vid video{display:block;width:100%;height:100%}
+.vcap{margin-top:12px;font-size:14px;color:var(--mute)}
+/* できること */
+.feat{background:color-mix(in srgb,var(--bg2) 82%,transparent)}
+.sec-h{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+.sec-p{color:var(--mute);max-width:36em}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(40px,5vw,72px)}
+.row.rev{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.row.rev .txt{order:2}
+.tag{display:inline-block;font-weight:700;font-size:14px;color:var(--bg);background:var(--sky);border-radius:999px;padding:2px 12px;margin-bottom:12px}
+.row h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}
+.row ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.row li{padding-left:22px;position:relative}
+.row li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 30%,transparent)}
+.phones{display:flex;gap:clamp(12px,2vw,24px);justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:6px 14px}
+.ph{flex:0 0 clamp(150px,19vw,230px);scroll-snap-align:center;margin:0}
+/* 中央に寄せつつ、はみ出したときは左端から見えるようにする */
+.phones>.ph:first-child{margin-left:auto}.phones>.ph:last-child{margin-right:auto}
+.ph .scr{aspect-ratio:540/1168;border-radius:26px;border:6px solid var(--lav);overflow:hidden;background:#FDEBF3}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.dc{container-type:inline-size;background:#1C1D22!important;color:#DFE0E4;display:flex;flex-direction:column;font:400 14px/1.45 system-ui,-apple-system,"Hiragino Sans",sans-serif;text-align:left}
+.dc>*{font-size:4.6cqw}
+.dc p{margin:0}
+.dc-top{display:flex;align-items:center;gap:3cqw;padding:12cqw 4cqw 3cqw;border-bottom:1px solid #2E3036}
+.dc-back{width:7cqw;height:7cqw;color:#B5B8BF;flex:0 0 auto}
+.dc-top b{display:block;font-size:5cqw;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-top small{display:block;font-size:3.8cqw;color:#9A9DA5}
+.dc-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 3cqw}
+.dc-th{width:15cqw;height:15cqw;margin:0 4cqw 3cqw;border-radius:50%;background:#2B2D33;display:grid;place-items:center;color:#fff}
+.dc-th svg{width:8cqw;height:8cqw}
+.dc-title{margin:0 4cqw!important;font-size:7cqw;font-weight:800;color:#fff;line-height:1.25}
+.dc-by{margin:1.5cqw 4cqw 0!important;color:#B5B8BF}
+.dc-by b{color:#fff}
+.dc-date{display:flex;align-items:center;gap:3cqw;margin:5cqw 4cqw 2cqw!important;font-size:3.4cqw;color:#9A9DA5;font-weight:700}
+.dc-date::before,.dc-date::after{content:"";flex:1;height:1px;background:#3A3C43}
+.dc-sys{display:flex;gap:3cqw;padding:2cqw 4cqw;background:#2C2A22;border-left:2px solid #F0B232}
+.dc-arr{color:#3BA55D;font-weight:700}
+.dc-sys em{font-style:normal;color:#3BA55D}
+.dc small{font-size:3.2cqw;color:#9A9DA5;margin-left:1.5cqw}
+.dc-msg{display:flex;gap:3cqw;margin-top:2.5cqw;padding:2.5cqw 4cqw;background:#2C2A22;border-left:2px solid #F0B232}
+.dc-av{flex:0 0 auto;width:10cqw;height:10cqw;border-radius:50%;background:#FF8FC4;position:relative}
+.dc-av::after{content:"";position:absolute;inset:18%;background:#2B6F6D;-webkit-mask:url(img/yadon.png) center/contain no-repeat;mask:url(img/yadon.png) center/contain no-repeat}
+.dc-name{display:flex;align-items:center;gap:1.5cqw;flex-wrap:wrap}
+.dc-name b{color:#fff}
+.dc-app{font-size:3cqw;font-weight:700;color:#fff;background:#5865F2;border-radius:1cqw;padding:0 1.2cqw}
+.dc-name small{margin-left:0}
+.dc-at{background:#3C4270;color:#C9CDFB;border-radius:1cqw;padding:0 1cqw}
+.dc-bell{width:4.6cqw;height:4.6cqw;vertical-align:-.6cqw;margin-right:1cqw}
+.dc-in{display:flex;gap:3cqw;align-items:center;margin:0 3cqw 6cqw;padding:3cqw 4cqw;border-radius:6cqw;background:#2B2D33;color:#8E9099;white-space:nowrap;overflow:hidden}
+.dc-in span:first-child{font-size:6cqw;color:#B5B8BF;line-height:1}
+.phones.four{gap:clamp(8px,1vw,14px)}
+.phones.four .ph{flex-basis:clamp(134px,12.5vw,172px)}
+.ph figcaption{margin-top:10px;text-align:center;font-size:14px;color:var(--mute);font-weight:700;white-space:nowrap}
+.phones.four .ph figcaption{font-size:13px;letter-spacing:-.02em}
+/* はじめかた */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px;position:relative}
+.step .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--pink);color:var(--bg);font:800 22px/1 "M PLUS Rounded 1c";margin-bottom:14px}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:var(--mute);font-size:15.5px}
+.step code{font:700 15px "M PLUS Rounded 1c",monospace;color:var(--pink)}
+/* よくある質問 */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:28px}
+.qa{border-top:1px solid var(--line);padding-top:16px}
+.qa h3{font-size:18px;margin-bottom:6px;display:flex;gap:10px}
+.qa h3::before{content:"Q";color:var(--sky)}
+.qa p{color:var(--mute);font-size:15.5px;padding-left:24px}
+/* 終わり */
+.tk{padding-bottom:8px}
+.end{padding-top:24px}
+.cta{display:flex;flex-direction:column;align-items:center;text-align:center}
+.yp{display:block;width:150px;height:auto;overflow:visible}
+.cta-k{font-size:clamp(24px,3.2vw,34px);margin-top:6px}
+.xmbox{display:flex;align-items:center;gap:6px;margin-top:18px;width:min(100%,520px);padding:20px 28px;border-radius:24px;background:#2F3136;border:5px solid #F7A8D4;font:800 clamp(34px,5vw,48px)/1 "M PLUS Rounded 1c",sans-serif;color:#fff;text-align:left}
+.xmbox i{display:block;width:4px;height:1.05em;background:#fff;border-radius:2px}
+.cta-p{margin-top:20px;color:var(--mute);font-size:17px}
+.tokui{display:grid;grid-template-columns:minmax(0,1fr);margin-top:28px;max-width:520px}
+.tokui figure{margin:0}
+.tokui img{display:block;width:100%;border-radius:20px;border:4px solid var(--lav)}
+.tokui figcaption{margin-top:10px;font-weight:700;text-align:center}
+.foot{padding-block:22px 40px;color:var(--mute);font-size:13px;text-align:center}
+@media(max-width:860px){
+.hero .wrap,.row,.row.rev,.end .wrap{grid-template-columns:minmax(0,1fr)}
+.row.rev .txt{order:0}
+.phones{justify-content:flex-start}
+.ph{flex-basis:min(46vw,210px)}
+.steps,.faq{grid-template-columns:minmax(0,1fr)}
+.end .wrap{justify-items:start}
+.tokui{max-width:440px}
+}
+@media(prefers-reduced-motion:no-preference){.xmbox i{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}.yp{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px)}}}
+</style>
+</head>
+<body>
+<svg id="sky" aria-hidden="true"></svg>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><b>P</b>PofS3 Botの新機能！！</div>
+      <h1>Xマッチの勝ち負けを<br><span class="pink">記録・分析しよう</span></h1>
+      <p class="lead">記録するほど見えてくる。得意なルールも、武器も、時間帯も。XM なら、ひと目で分かります。</p>
+    </div>
+    <div>
+      <div class="vid"><video controls playsinline preload="metadata" poster="img/poster.jpg" src="xm-promo.mp4"></video></div>
+      <p class="vcap">60秒の紹介動画（音が出ます）</p>
+    </div>
+  </div>
+</header>
+
+<section class="band feat">
+  <div class="wrap">
+    <h2 class="sec-h">できること</h2>
+    <p class="sec-p">試合を記録すると、そのまま分析になります。やりたいルールの時間も、Bot が知らせます。</p>
+
+    <div class="row">
+      <div class="txt">
+        <span class="tag">記録する</span>
+        <h3>遊びながら押すだけ</h3>
+        <p>試合が終わったら［勝ち］か［負け］を押します。前に遊んだ試合もまとめて入れられます。</p>
+        <ul>
+          <li>ルール・武器・ステージを選んで記録</li>
+          <li>イカリング3 の Xマッチの一覧をスクショで送れば、まとめて記録</li>
+          <li>間違えた記録はあとから直したり消したりできます</li>
+        </ul>
+      </div>
+      <div class="phones">
+        <figure class="ph"><div class="scr"><img src="img/now.jpg" alt="いま入力の画面。武器はわかばシューター、22勝10敗、勝ちと負けのボタン"></div><figcaption>いま入力</figcaption></figure>
+        <figure class="ph"><div class="scr"><img src="img/shot.jpg" alt="スクショから読み取った試合を確かめる画面"></div><figcaption>スクショで記録</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="row rev">
+      <div class="txt">
+        <span class="tag">分析する</span>
+        <h3>記録した戦績を<br>そのまま分析</h3>
+        <p>開くとまず、直近10試合の勝敗と今の勝率が見えます。</p>
+        <ul>
+          <li>ルールごとのXパワーと、その変わり方</li>
+          <li>どの武器で、どのルールなら勝てるか</li>
+          <li>曜日や時間帯ごとの勝率</li>
+          <li>武器やステージで絞り込み</li>
+        </ul>
+      </div>
+      <div class="phones four">
+        <figure class="ph"><div class="scr"><img src="img/open.jpg" alt="分析の入口。直近10試合の勝敗、勝率52%、4連勝中"></div><figcaption>直近10試合と今の勝率</figcaption></figure>
+        <figure class="ph"><div class="scr"><img src="img/all.jpg" alt="ルールごとのXパワーの札。エリア2194.0、ヤグラ1894.5、ホコ2332.5、アサリ2446.1"></div><figcaption>ルールごとのXパワー</figcaption></figure>
+        <figure class="ph"><div class="scr"><img src="img/weapon.jpg" alt="武器×ルールの表。武器ごとにルール別の勝ち負けと勝率"></div><figcaption>武器×ルール</figcaption></figure>
+        <figure class="ph"><div class="scr"><img src="img/time.jpg" alt="曜日と時間帯ごとの勝率の棒"></div><figcaption>曜日と時間帯</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <span class="tag">通知を受け取る</span>
+        <h3>やりたいルール<br>見逃さない</h3>
+        <p>始まる5分前に PofS3 bot から Discord で知らせます。</p>
+        <ul>
+          <li>「次のガチエリア」のように、ルールでも予約できます</li>
+          <li>予約や通知は他の人には見えません</li>
+        </ul>
+      </div>
+      <div class="phones">
+        <figure class="ph"><div class="scr"><img src="img/sched.jpg" alt="スケジュールの画面。今のガチエリアと次のガチヤグラ、次のガチエリアを知らせる予約"></div><figcaption>スケジュールと予約</figcaption></figure>
+        <figure class="ph"><div class="scr dc" role="img" aria-label="Discord に届いた通知。Xマッチの通知（YADON）のスレッドで、PofS3 bot が「まもなくXマッチのガチヤグラが始まります 12/10（木）17:00〜19:00 ステージ：ユノハナ大渓谷・キンメダイ美術館」と知らせている">
+          <div class="dc-top"><svg viewBox="0 0 24 24" class="dc-back" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Xマッチの通知（YADON）</b><small>xm</small></div></div>
+          <div class="dc-body">
+            <div class="dc-th"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17l9-9M8 19l9-9M11 20l8-8M6 14l8-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+            <p class="dc-title">Xマッチの通知（YADON）</p>
+            <p class="dc-by">作成者：<b>PofS3 bot</b></p>
+            <p class="dc-date"><span>December 10, 2026</span></p>
+            <div class="dc-sys"><span class="dc-arr">→</span><p>PofS3 bot が <em>YADON</em> をスレッドに追加しました。<small>16:55</small></p></div>
+            <div class="dc-msg"><span class="dc-av"></span><div>
+              <p class="dc-name"><b>PofS3 bot</b><span class="dc-app">アプリ</span><small>16:55</small></p>
+              <p><span class="dc-at">@YADON</span></p>
+              <p><svg class="dc-bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="#F5B731"/><circle cx="12" cy="19" r="2.2" fill="#C98A12"/></svg>まもなくXマッチのガチヤグラが始まります</p>
+              <p>12/10（木）17:00〜19:00</p>
+              <p>ステージ：ユノハナ大渓谷・キンメダイ美術館</p>
+              <p>Xマッチのページは /xm で開けます</p>
+            </div></div>
+          </div>
+          <div class="dc-in"><span>＋</span><span>"Xマッチの通知（YADON）"へ…</span></div>
+        </div><figcaption>届いた通知</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="sec-h">はじめかた</h2>
+    <p class="sec-p">サーバーのメンバーなら、だれでも使えます。</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3><code>/xm</code> と打つ</h3><p>PofS3 の Discord のチャンネルで打ちます。返事は打った人にだけ見えます。</p></div>
+      <div class="step"><div class="n">2</div><h3>ページを開いて記録</h3><p>返事の［入力のページを開く］から、自分専用のページが開きます。［勝ち］か［負け］を押して記録するか、スクショを送ります。</p></div>
+      <div class="step"><div class="n">3</div><h3>分析を見る</h3><p>ページの［分析］で、勝率やグラフを見られます。分からないときは［使い方］に画面つきの説明があります。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band feat">
+  <div class="wrap">
+    <h2 class="sec-h">よくある質問</h2>
+    <div class="faq">
+      <div class="qa"><h3>記録はほかの人に見えますか</h3><p>記録と分析は自分のページでだけ見られます。ランキングでは、ほかの人は名前を出さずに順位だけが並びます。</p></div>
+      <div class="qa"><h3>スクショはどこかに送られますか</h3><p>スクショは Bot の中で読み取ります。外の AI や文字読み取りのサービスには送りません。</p></div>
+      <div class="qa"><h3>ページのリンクはずっと使えますか</h3><p>リンクは本人専用で、12時間使えます。切れたら、もう一度 <code>/xm</code> と打ってください。</p></div>
+      <div class="qa"><h3>通知が届きません</h3><p>通知はふだん、PofS3 の Discord の中にあなただけのスレッドを作って届けます。届け先を個人DMにしている場合は、Discord でサーバーのメンバーからの DM を許可していないと届きません。届かなかったときは、スケジュールの画面にお知らせが出ます。</p></div>
+      <div class="qa"><h3>記録を間違えました</h3><p>［使い方］の「間違えたとき」の手順で、記録を直したり消したりできます。</p></div>
+      <div class="qa"><h3>シーズンが変わるとどうなりますか</h3><p>Xマッチと同じく、3か月ごと（12月・3月・6月・9月の1日9時）に新しいシーズンとして数えます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tk">
+  <div class="wrap">
+    <h2 class="sec-h">記録するほど<br>自分の得意が見えてくる</h2>
+    <p class="sec-p">いちばん勝てている武器・ステージ・曜日・時間帯を、XM がまとめて出します。</p>
+    <div class="tokui">
+      <figure><img src="img/tk-best.jpg" alt="勝率トップ。武器はオーダーストリンガー レプリカ68%、ステージはタラポートショッピングパーク68%、曜日は日曜日58%、時間帯は15時〜17時66%"></figure>
+    </div>
+  </div>
+</section>
+
+<footer class="band end">
+  <div class="wrap cta">
+    <svg class="yp" viewBox="0 0 200 120" role="img" aria-label="YADON の形をした惑星">
+      <defs>
+        <mask id="ydm" maskUnits="userSpaceOnUse" x="55.5" y="18" width="89" height="84"><image href="img/yadon.png" x="55.5" y="18" width="89" height="84"/></mask>
+      </defs>
+      <g transform="rotate(-8 100 60)"><animateTransform attributeName="transform" type="rotate" values="-11 100 60;-5 100 60;-11 100 60" dur="7s" repeatCount="indefinite"/><ellipse cx="100" cy="65" rx="82" ry="21" fill="none" stroke="#F7A8D4" stroke-width="8"/></g>
+      <rect x="55.5" y="18" width="89" height="84" fill="#6ED3D0" mask="url(#ydm)"/>
+      <g transform="rotate(-8 100 60)"><animateTransform attributeName="transform" type="rotate" values="-11 100 60;-5 100 60;-11 100 60" dur="7s" repeatCount="indefinite"/><path d="M18 65 A82 21 0 0 0 182 65" fill="none" stroke="#F7A8D4" stroke-width="8"/></g>
+    </svg>
+    <h2 class="cta-k">PofS3 の Discord で</h2>
+    <div class="xmbox" aria-label="/xm と入力"><span>/xm</span><i aria-hidden="true"></i></div>
+    <p class="cta-p">返事のリンクを開いて、記録してみよう。</p>
+  </div>
+</footer>
+<p class="foot">画面の数字と名前は見本です</p>
+
+<script>
+{
+const sky=document.getElementById('sky');
+const draw=()=>{const W=innerWidth,H=innerHeight;let s=7,r=()=>(s=s*16807%2147483647)/2147483647;let st='';
+for(let i=0;i<Math.round(W*H/9000);i++){const x=r()*W,y=r()*H,z=r();st+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(z*1.3+.3).toFixed(2)}" fill="${z>.9?'#FFC6E2':'#FCEFF6'}" opacity="${(.25+z*.6).toFixed(2)}"/>`}
+const wave=(y,a,c,o)=>`<path d="M0 ${y} C ${W*.25} ${y-a} ${W*.5} ${y+a} ${W*.75} ${y-a*.4} S ${W} ${y} ${W} ${y} V ${H} H 0 Z" fill="${c}" opacity="${o}"/>`;
+sky.setAttribute('viewBox',`0 0 ${W} ${H}`);
+sky.innerHTML=`<rect width="${W}" height="${H}" fill="#2B1430"/>${st}${wave(H*.82,40,'#4A2350',.55)}${wave(H*.9,30,'#5A2A5E',.5)}`};
+const ro=new ResizeObserver(draw);ro.observe(document.documentElement);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.yp animateTransform').forEach(a=>a.remove());
+}
+</script>
+
+</body>
+</html>
